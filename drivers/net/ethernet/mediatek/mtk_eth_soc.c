@@ -3158,7 +3158,7 @@ static void mtk_dma_free(struct mtk_eth *eth)
 			continue;
 
 		for (j = 0; j < txqs; j++)
-			netdev_tx_reset_subqueue(eth->netdev[i], j);
+			netdev_tx_reset_queue(netdev_get_tx_queue(eth->netdev[i], j));
 	}
 
 	if (!MTK_HAS_CAPS(soc->caps, MTK_SRAM) && eth->scratch_ring) {
